@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HASHVALUE'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; font-src 'none'; media-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Nikki · 配置编辑器 v1.1</title>
+<style>STYLESHEET</style>
+</head>
+<body spellcheck="false" autocorrect="off" autocapitalize="off">
+<header><div class="shell head">
+  <div class="brand"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#103d3e"/><path d="M9 25V11l18 14V11" stroke="#8bf1ce" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11h6M21 25h6" stroke="#e5fff6" stroke-width="3.6" stroke-linecap="round"/></svg><b>Nikki</b><span class="divider"></span><span>配置编辑器</span></div>
+  <div class="cluster"><div class="local"><i></i>本地运行</div><button id="help" class="plain"></button></div>
+</div></header>
+<input type="file" id="picker" accept=".yml,.yaml,.txt,.json" hidden>
+<main class="shell" id="main"></main>
+<dialog id="modal" aria-labelledby="dlgTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>请在浏览器中启用 JavaScript 后重新打开文件。</noscript>
+<script>SCRIPTBUNDLE</script>
+</body>
+</html>
