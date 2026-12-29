@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.env*
+*.log
+*.yml
+*.yaml
+*.txt
+*.pem
+*.key
+*.zip

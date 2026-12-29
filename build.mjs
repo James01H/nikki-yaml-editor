@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {readFileSync as read,writeFileSync as write} from 'node:fs';
+import {createHash} from 'node:crypto';
+const grab=f=>read(f,'utf8');
+const result=await build({entryPoints:['src/app.mjs'],bundle:true,minify:true,format:'iife',platform:'browser',target:'es2020',write:false,legalComments:'inline'});
+const js='/* yaml 2.9.1\n'+grab('node_modules/yaml/LICENSE')+'*/\n'+result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
+const hash=createHash('sha256').update(js).digest('base64');
+const file=grab('src/index.html').replace('HASHVALUE',hash).replace('STYLESHEET',()=>grab('src/style.css')).replace('SCRIPTBUNDLE',()=>js);
+write('docs/index.html',file);
+console.log('Built',Buffer.byteLength(file),'bytes');
