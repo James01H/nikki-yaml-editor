@@ -1,12 +1,12 @@
 {
   "name": "nikki-yaml-editor",
-  "version": "1.1.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Browser-based local YAML editor for Nikki and Mihomo",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node test/links-test.mjs && node test/model-test.mjs && node test/refs-test.mjs && node test/delete-cases.mjs && node test/static.mjs"
+    "test": "node test/links-test.mjs && node test/model-test.mjs && node test/refs-test.mjs && node test/delete-cases.mjs && node test/domains-test.mjs && node test/rule-format-test.mjs && node test/rule-plan-test.mjs && node test/rule-list-test.mjs && node test/static.mjs"
   },
   "dependencies": {
     "yaml": "2.9.1"
