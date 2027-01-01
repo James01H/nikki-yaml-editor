@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+import {parse} from 'yaml'
+import {parseMixedRules} from '../src/rule-format.mjs'
+import {buckets,assign,makeList,listName} from '../src/rule-list.mjs'
+const rows=parseMixedRules('example.test 192.0.2.7\nDOMAIN,one.example.net,Team\nIP-CIDR,198.51.100.0/31,Team\nhttps://media.example.net/a?q=private\n- "DOMAIN,two.example.net,A #1"')
+  .map(r=>({...r,source:r.target,replace:true,credential:'unrelated'}))
+const initial=makeList(rows,'work.yaml')
+assert.equal(initial.title,'work')
+assert.doesNotMatch(initial.text,/private|unrelated/)
+assert.equal(parse(initial.text).length,6)
+assert.equal(parseMixedRules(initial.text)[1].target,'')
+assert.equal(parseMixedRules(initial.text)[3].noResolve,false)
+assert.equal(parseMixedRules(initial.text)[5].target,'A #1')
+assert.deepEqual(buckets(rows,'source').map(b=>[b.key,b.domains,b.ips]),[['',2,1],['Team',1,1],['A #1',1,0]])
+const kinds=buckets(rows,'kind')
+assert.deepEqual(kinds.map(b=>b.members),[[0,2,4,5],[1,3]])
+rows[0].skip=true
+assign(rows,kinds[0].members,'DIRECT')
+assign(rows,kinds[1].members,'Proxy')
+assert.equal(rows[0].target,'')
+assert.equal(rows[1].replace,undefined)
+assert.deepEqual(buckets(rows,'source').map(b=>b.key),['','Team','A #1'])
+const listed=makeList(rows)
+assert.equal(listed.count,5)
+assert.deepEqual(parse(listed.text),['IP-CIDR,192.0.2.7/32,Proxy,no-resolve','DOMAIN,one.example.net,DIRECT','IP-CIDR,198.51.100.0/31,Proxy','DOMAIN-SUFFIX,media.example.net,DIRECT','DOMAIN,two.example.net,DIRECT'])
+assign(rows,buckets(rows,'all')[0].members,'All')
+assert.ok(parseMixedRules(makeList(rows).text).every(r=>r.target==='All'))
+assert.throws(()=>makeList([]))
+assert.doesNotMatch(listName('../saved/profile/\nbad:name.txt',3),/[:/\n]/)
+console.log('Batch classification, selected assignment, archive privacy and round-trip passed')
