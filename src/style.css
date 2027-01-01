@@ -177,3 +177,101 @@ summary{cursor:pointer;color:var(--green);font-weight:550}
  .tabs{gap:15px}
  .tabs button{font-size:13px;gap:3px}.tabs em{padding:1px 5px}
 }
+.routeModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:10px;padding:4px;background:#edf3f2;gap:4px}
+.routeModes button{white-space:normal;border:0;background:transparent;color:#526e71;min-height:36px;padding:5px 9px;border-radius:7px}
+.routeModes button[aria-pressed=true]{background:#fff;color:#06755c;box-shadow:0 1px 5px #264a411f}
+.routeInitial{justify-content:flex-start;gap:12px}.routeInitial select{width:auto;min-width:150px;font-size:13px;min-height:32px;padding:5px}
+.flowPreview{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere;border-radius:10px;background:#eff8f4;border:1px solid #d5ebe2;padding:14px}
+.domainLines>div{display:flex;gap:12px;align-items:center;padding:6px 0}
+.domainLines .mono,#existingNote .mono{overflow-wrap:anywhere}
+.domainLines .badge{flex-shrink:0}
+#sites{min-height:102px}
+@media(max-width:610px){.routeModes button{font-size:12px;padding:5px}.filters .actions:has(#domainNew){width:100%;justify-content:space-between}.filters .actions:has(#domainNew) button{flex:1}.routeModes{gap:1px}.proxy-groups .clip{max-width:110px}}
+.scopeLine,.positionLine,.missingLine,.mixedLine,.mappedTitle,.ruleDest{display:flex;align-items:center;gap:10px}
+.scopeLine{padding:6px 20px 12px;color:#425f64;justify-content:space-between;flex-wrap:wrap}
+.positionLine{align-items:flex-end;flex-wrap:wrap}.positionLine .field{width:162px}.positionLine .actions{padding-bottom:3px}
+.ruleCode{overflow-wrap:anywhere;padding-top:6px;font-size:13px}
+.ruleFlag,.ruleWarn{font:12px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;color:#61767a}
+.ruleWarn{color:#965c19}
+.focusRule td{background:#e8f7f1!important}
+.rules td,.rules th{padding:10px 15px}
+.rules .clip{max-width:clamp(130px,22vw,292px)}
+.routeMissing{display:grid;gap:9px;max-height:165px;overflow:auto}
+.missingLine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) auto}
+.mappedTitle{overflow-wrap:anywhere;flex-wrap:wrap;min-width:0}
+.mixedList{border:1px solid var(--hair);border-radius:10px;overflow:auto;max-height:min(36vh,360px)}
+.mixedLine{display:grid;grid-template-columns:48px minmax(0,1.55fr) minmax(0,1fr) 80px;gap:5px 9px;padding:9px 12px}
+.mixedLine+.mixedLine{border-top:1px solid var(--hair)}
+.mixedLine .num{color:var(--muted);font-size:12px}
+.mixRule{min-width:0}.mixRule .mono{overflow-wrap:anywhere;font-size:13px;color:#244344}.mixRule .caption{font-size:11px}
+.mixedLine.inactive .mixRule,.mixedLine.inactive .ruleDest{opacity:.55}
+.ruleState{text-align:right}.mixedLine .ruleDest{max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;justify-content:flex-start}
+.conflictNote{grid-column:2 / -1;color:#895519}
+.mixedLine:hover{background:#f7faf9}
+#placeHelp,.scopeLine,#dlgTitle{overflow-wrap:anywhere}
+#ruleText{min-height:130px}
+@media(max-width:650px){
+ .filters:has(#batchRules) .search{max-width:none;width:100%;flex-basis:100%}
+ .filters .actions:has(#batchRules){width:100%;justify-content:space-between}
+ .filters .actions:has(#batchRules) button{font-size:12px;padding:0 7px}
+ .rules td,.rules th{padding:8px}
+ .rules .clip{max-width:150px}
+ .mixedLine{grid-template-columns:36px minmax(0,1fr) 72px;gap:3px;padding:7px}
+ .mixRule{grid-column:2/-1}
+ .mixedLine>div:nth-child(3){grid-column:2}
+ .missingLine{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4px}
+ .missingLine .check{grid-column:1/-1}
+ .positionLine .field{width:130px}
+ .positionLine .actions{gap:1px}
+ .proxy-groups .actions.end .link.small[id^=domains]{display:none}
+}
+.quickList{margin-top:17px}.quickList+.guide{margin-top:7px}
+.pasteTop{flex-wrap:wrap}
+#detected{min-height:25px;overflow-wrap:anywhere}
+.orView{max-width:clamp(180px,25vw,310px);overflow-wrap:anywhere;white-space:normal}
+.orView summary{font:550 13px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.orView>div{margin-top:8px}
+.bucketList{border:1px solid #dce7e4;border-radius:11px;max-height:min(29vh,260px);overflow:auto}
+.bucketRow{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 112px;gap:12px;padding:8px 14px}
+.bucketRow+.bucketRow{border-top:1px solid #e9efee}
+.bucketRow:has(select:last-child) select{grid-column:2/-1}
+.bucketRow select{font-size:13px;min-height:35px;padding:5px 9px}
+.bucketName{display:flex;align-items:center;gap:4px 11px;flex-wrap:wrap;overflow-wrap:anywhere}
+.bucketName .caption{font-size:12px}
+.bucketRow .check{justify-content:flex-end;font-size:12px}
+.archiveBar{padding:11px 14px;border-radius:10px;background:#f3f8f6}
+.archiveFields{display:grid;align-items:center;gap:10px;grid-template-columns:auto minmax(0,1fr) auto;font-weight:550;font-size:13px}
+.archiveFields #listName{min-height:32px;padding:5px 9px;font-weight:400}
+.archiveBar p{font-size:12px;margin-top:6px;overflow-wrap:anywhere}
+#batchPager{flex-wrap:nowrap;white-space:nowrap;font-size:12px;color:var(--muted)}
+#mixedList{max-height:min(30vh,278px)}
+#bucketHelp,#selectedCount{font-size:13px}
+#modal:has(#mixedList) .content{padding-top:15px;padding-bottom:15px}
+#modal:has(#mixedList) .content>.stack{gap:10px}
+#modal:has(#mixedList) .stack.tight{gap:6px}
+#modal:has(#mixedList) .dialogfoot{background:#fcfefd}
+@media(max-width:620px){
+ .bucketRow{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 7px;padding:8px 10px}
+ .bucketName{gap:2px}.bucketName b,.bucketName .caption{width:100%}
+ .bucketRow .check{grid-column:1/-1;min-height:24px}
+ .archiveBar{padding:9px}.archiveFields{gap:6px}.archiveFields button{padding:0 7px}
+ .pasteTop .actions{flex-wrap:wrap}
+ #modal:has(#mixedList) .secrow .rich{gap:4px}
+ #modal:has(#mixedList) #resetDest{font-size:12px;padding:0}
+ #modal:has(#mixedList) #resetDest svg{display:none}
+ #modal:has(#mixedList) .badge{padding:1px 6px;font-size:11px}
+ .bucketList{max-height:260px}
+}
+.dialogfoot .archiveBar{padding:0;background:none;min-width:0;flex:1}
+.dialogfoot .archiveBar .caption{display:block;line-height:1.4;max-height:36px;overflow:auto;margin:4px 0 0}
+.dialogfoot:has(.archiveBar){align-items:flex-start;gap:24px;padding-top:13px;padding-bottom:12px}
+.dialogfoot .archiveFields{max-width:362px;gap:8px}
+.dialogfoot .archiveFields #listName,.dialogfoot .archiveFields button{min-height:37px}
+.dialogfoot .archiveFields button{color:var(--green)}
+@media(max-width:650px){
+ .dialogfoot:has(.archiveBar){display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .dialogfoot .archiveFields{max-width:none}
+ .dialogfoot:has(.archiveBar) .actions button{flex:1}
+ .dialogfoot .archiveBar .caption{font-size:11px;margin-top:2px}
+ .dialogfoot .archiveFields #listName,.dialogfoot .archiveFields button{min-height:32px}
+}
